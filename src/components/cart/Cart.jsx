@@ -16,12 +16,10 @@ function Cart() {
   
   return (
     carrito.length > 0 ?
-      <div className='mt-20 bg-white'>
-        <h1 className='text-sx text-center px-5 md:px-0 md:text-3xl text-gray-700 font-semibold m-5'>Carrito</h1>
-
+      <div className='mt-28 bg-white'>        
         <div className='flex flex-col-reverse md:flex-row-reverse items-center md:px-10'>          
           {/* Resumen */}
-          <div className='w-full bottom-0 md:w-2/6 fixed md:top-24 md:right-10 md:h-fit md:z-50 bg-white shadow-2xl rounded-xl md:mt-10'>
+          <div className='w-full bottom-0 md:w-2/6 fixed md:top-24 md:right-10 md:h-fit md:z-50 bg-white shadow-2xl rounded-xl md:mt-7'>
             <h1 className='text-lg p-4 border-b border-gray-300'>Resumen de compra</h1>
             <div className='flex justify-between items-center p-4'>
               <h3>Productos ({carrito.length})</h3>

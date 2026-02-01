@@ -1,58 +1,60 @@
+"use client"
 import { collection, getDocs } from "firebase/firestore";
 import { createContext, useContext, useEffect, useState } from "react"
 import { db } from "../firebaseConfig";
 
-export const AppContext = createContext(); 
+export const AppContext = createContext();
 
-export const useAppContext = () =>  useContext(AppContext);
+export const useAppContext = () => useContext(AppContext);
 
 export const ContextProvider = (props) => {
-  const [carrito , setCarrito] = useState([]);
+  const [carrito, setCarrito] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [productos, setProductos] = useState(null);  
-  const [compraId, setCompraId] = useState(null);  
-    
-  function agregarAlCarrito (prod, cantidad) {
+  const [productos, setProductos] = useState(null);
+  const [compraId, setCompraId] = useState(null);
+  const [search, setSearch] = useState("")
+
+  function agregarAlCarrito(prod, cantidad) {
     const nuevoProducto = {
       ...prod,
       cantidad,
     }
-        
-    if(carrito.some(el => el.id === prod.id)){            
+
+    if (carrito.some(el => el.id === prod.id)) {
       const newCarrito = carrito.map(element => {
-        if(element.id === prod.id){
+        if (element.id === prod.id) {
           return {
             ...element,
             cantidad: element.cantidad + cantidad
           }
-        }else{
+        } else {
           return element;
         }
-      })                                    
-      setCarrito(newCarrito);     
-    }else{
+      })
+      setCarrito(newCarrito);
+    } else {
       setCarrito([...carrito, nuevoProducto]);
     }
   }
 
-  useEffect(()=>{
+  useEffect(() => {
     const productosCollection = collection(db, "productos");
-    
-    if(!productos || compraId){
+
+    if (!productos || compraId) {
       getDocs(productosCollection)
-      .then(snapshot => {
-        let arrayDeProductos = snapshot.docs.map(el => el.data());
-        setProductos(arrayDeProductos);
-        console.log("traje los productos");
-         
-        setTimeout(() => {
-          setLoading(false);
-        }, 500);
-      })
-      .catch(error => console.log(error));
+        .then(snapshot => {
+          let arrayDeProductos = snapshot.docs.map(el => el.data());
+          setProductos(arrayDeProductos);
+          console.log("traje los productos");
+
+          setTimeout(() => {
+            setLoading(false);
+          }, 500);
+        })
+        .catch(error => console.log(error));
     }
-  },[compraId]);
-    
+  }, [compraId]);
+
   function calcularTotalCarrito() {
     const total = carrito.reduce((acc, prod) => acc + prod.precio * prod.cantidad, 0);
     return total.toLocaleString('es-CL');
@@ -64,9 +66,14 @@ export const ContextProvider = (props) => {
     return subTotal.toLocaleString('es-CL');
   }
 
-  return(
-    <AppContext.Provider value={{agregarAlCarrito, carrito, setCarrito, productos, loading,
-      compraId, setCompraId, calcularTotalCarrito, calcularTotalPorProducto
+  const filtroProductos = (productos || []).filter((product) =>
+    product.nombre.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <AppContext.Provider value={{
+      agregarAlCarrito, carrito, setCarrito, productos, loading,
+      compraId, setCompraId, calcularTotalCarrito, calcularTotalPorProducto, search, setSearch, filtroProductos
     }}
     >
       {props.children}

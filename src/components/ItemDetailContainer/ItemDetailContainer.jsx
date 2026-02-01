@@ -39,10 +39,7 @@ function ItemDetailContainer() {
     loading ? 
       <Spinner/>
     :   
-    <div className='mt-20 md:pt-14 md:mt-8 px-4'>
-      <button onClick={()=> window.history.back()} className='text-2xl cursor-pointer'>
-        <IoArrowBackSharp/>
-      </button>
+    <div className='mt-24 px-4'>      
       {producto ?
         <div className="md:pt-5 bg-whie flex flex-col md:flex-row px-5 md:px-20">
           {/* Solo se ve en mobile */}

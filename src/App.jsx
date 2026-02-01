@@ -8,32 +8,35 @@ import Cart from './components/cart/Cart.jsx';
 import Page404 from './components/404/Page404.jsx';
 import { ToastContainer } from 'react-toastify';
 
-function App() {            
+import SearchPageContainer from './components/itemListContainer/SearchPageContainer.jsx';
+
+function App() {
   return (
     <ContextProvider>
-      <ToastContainer position="bottom-left" theme="colored" pauseOnFocusLoss pauseOnHover={false}/>      
+      <ToastContainer position="bottom-left" theme="colored" pauseOnFocusLoss pauseOnHover={false} />
       <BrowserRouter>
-        <Navbar/>
+        <Navbar />
         <Routes>
           <Route path='/' element={
-              <ItemListContainer
-                greeTings="Bienvenido a "
-                greeTings2="Explora nuestros productos y encuentra lo que más te gusta."                
-              />
-            }
+            <ItemListContainer
+              greeTings="Bienvenido a "
+              greeTings2="Explora nuestros productos y encuentra lo que más te gusta."
+            />
+          }
           />
           <Route path='/categoria/:categoria' element={
-              <ItemListContainer
-                greeTings="Bienvenido a "
-                greeTings2="Explora nuestros productos y encuentra lo que más te gusta."                
-              />
-            }
+            <ItemListContainer
+              greeTings="Bienvenido a "
+              greeTings2="Explora nuestros productos y encuentra lo que más te gusta."
+            />
+          }
           />
-          <Route path='/detalle/:id' element={<ItemDetailContainer/>}/>
-          <Route path='/cart' element={<Cart/>}/>
-          <Route path='*' element={<Page404/>}/>
+          <Route path='/busqueda/:query' element={<SearchPageContainer />} />
+          <Route path='/detalle/:id' element={<ItemDetailContainer />} />
+          <Route path='/cart' element={<Cart />} />
+          <Route path='*' element={<Page404 />} />
         </Routes>
-      </BrowserRouter>              
+      </BrowserRouter>
     </ContextProvider>
   )
 }
